@@ -30,3 +30,8 @@ repo.json
 .env.*
 server/.env
 client/.env
+
+# Local settings and shared configuration templates
+.env
+.env.*
+!.env.example

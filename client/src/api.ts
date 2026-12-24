@@ -1,9 +1,7 @@
 import axios from 'axios';
 
-// Default to live Render production backend if not explicitly set
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'https://mini-erp-crm-portal-za5a.onrender.com'
-).replace(/\/$/, '');
+import { API_BASE_URL } from './config';
+export { API_BASE_URL };
 
 const api = axios.create({
   baseURL: API_BASE_URL,
