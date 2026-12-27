@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
@@ -14,7 +15,8 @@ export interface AuthenticatedRequest extends Request {
   user?: AuthPayload;
 }
 
-const JWT_SECRET = process.env.JWT_SECRET || 'verve-erp-crm-super-secret-jwt-key-2026';
+const JWT_SECRET = process.env.JWT_SECRET ?? '';
+if (JWT_SECRET.trim().length < 32) throw new Error('Set JWT_SECRET to a random secret of at least 32 characters');
 
 export function generateToken(payload: AuthPayload): string {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
